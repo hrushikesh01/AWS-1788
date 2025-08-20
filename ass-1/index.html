@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>National Technical Symposium 2025 | Dept. of CSE</title>
+  <meta name="description" content="Official website for the National‑Level Technical Symposium hosted by the Department of CSE. Tracks, speakers, schedule, registration, venue, sponsors and FAQs." />
+  <style>
+    :root{
+      /* Muted, professional palette */
+      --bg:#0f1420;
+      --surface:#151c2c;
+      --surface-2:#1b2436;
+      --text:#e7ebf3;
+      --muted:#a7b0c3;
+      --brand:#6ac3ff;
+      --brand-2:#9de2c2;
+      --accent:#ffd38a;
+      --border: rgba(231,235,243,0.12);
+      --shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+      --radius: 18px;
+      --radius-lg: 28px;
+      --maxw: 1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background: radial-gradient(1200px 800px at 10% -10%, #1a2233, transparent 60%),
+                          radial-gradient(1200px 900px at 110% -20%, #15202f, transparent 50%), var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Header */
+    .nav-wrap{position:sticky; top:0; z-index:40; backdrop-filter:saturate(160%) blur(10px); background:linear-gradient(0deg, rgba(15,20,32,.6), rgba(15,20,32,.75)); border-bottom:1px solid var(--border)}
+    .nav{max-width:var(--maxw); margin:auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .75rem 1rem}
+    .brand{display:flex; align-items:center; gap:.75rem}
+    .brand-logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow)}
+    .brand h1{font-size:1.05rem; margin:0}
+    .nav a.btn{padding:.6rem 1rem; border-radius:999px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:700; box-shadow:0 8px 20px rgba(106,195,255,.25); border:1px solid rgba(255,255,255,.2); text-decoration:none}
+    .nav-links{display:flex; gap:.75rem; align-items:center; flex-wrap:wrap}
+    .nav-links a{color:var(--text); opacity:.85; padding:.45rem .7rem; border-radius:999px}
+    .nav-links a:hover{background:rgba(255,255,255,.06); opacity:1}
+
+    /* Hero */
+    .hero{max-width:var(--maxw); margin: 0 auto; padding: 3rem 1rem 2rem}
+    .hero-card{display:grid; grid-template-columns: 1.3fr 1fr; gap:1.25rem; background:linear-gradient(180deg, rgba(255,255,255,.02), transparent), var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow)}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; color:#0b1220; background:linear-gradient(135deg, var(--accent), #ffe9bf); border:1px solid rgba(0,0,0,.1); padding:.35rem .7rem; border-radius:999px; font-weight:700; letter-spacing:.2px}
+    .hero h2{font-size:clamp(1.6rem, 3.2vw, 2.6rem); line-height:1.2; margin:.75rem 0}
+    .hero p{color:var(--muted); margin:0 0 1rem}
+    .hero .meta{display:flex; gap:.75rem; flex-wrap:wrap; margin:1rem 0 1.4rem}
+    .chip{border:1px solid var(--border); background:var(--surface-2); padding:.4rem .7rem; border-radius:999px; color:var(--muted)}
+    .cta{display:flex; gap:.8rem; flex-wrap:wrap}
+    .btn{cursor:pointer; border:none}
+    .btn-primary{padding:.8rem 1.1rem; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:800; box-shadow:0 10px 24px rgba(106,195,255,.3)}
+    .btn-outline{padding:.8rem 1.1rem; border-radius:12px; background:transparent; border:1px solid var(--border); color:var(--text)}
+    .hero-visual{min-height:220px; border-radius:16px; background: radial-gradient(400px 200px at 10% 0%, rgba(106,195,255,.18), transparent 60%),
+                                                   radial-gradient(500px 260px at 95% 10%, rgba(157,226,194,.14), transparent 60%),
+                                                   linear-gradient(180deg, #0e1423, #0b1120);
+                 border:1px solid var(--border); box-shadow:var(--shadow); display:grid; place-items:center; text-align:center; padding:1rem}
+    .hero-visual small{color:var(--muted)}
+
+    /* Sections */
+    section{max-width:var(--maxw); margin: 2.5rem auto; padding: 0 1rem}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1rem}
+    h3{margin:.2rem 0; font-size:1.4rem}
+    .lead{color:var(--muted)}
+
+    /* Tracks */
+    .grid{display:grid; gap:1rem}
+    .tracks{grid-template-columns: repeat(3, 1fr)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), transparent), var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow)}
+    .card h4{margin:.2rem 0 .4rem}
+    .tag{display:inline-block; font-size:.85rem; color:var(--muted); padding:.2rem .5rem; border:1px solid var(--border); border-radius:999px}
+
+    /* Speakers */
+    .speakers{grid-template-columns: repeat(4, 1fr)}
+    .avatar{width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); display:inline-block; box-shadow:var(--shadow)}
+    .speaker{display:flex; gap:.9rem}
+    .speaker p{margin:.2rem 0 0; color:var(--muted); font-size:.95rem}
+
+    /* Schedule */
+    .schedule{border-collapse:separate; border-spacing:0; width:100%; overflow:hidden; border-radius:16px; box-shadow:var(--shadow)}
+    .schedule th, .schedule td{padding:.9rem 1rem; border-bottom:1px solid var(--border)}
+    .schedule tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+    .schedule th{background:var(--surface-2); text-align:left}
+
+    /* Registration */
+    form{display:grid; gap:.75rem}
+    input, select, textarea{width:100%; padding:.8rem .9rem; border-radius:12px; border:1px solid var(--border); background:#0e1422; color:var(--text)}
+    input:focus, select:focus, textarea:focus{outline:none; border-color:var(--brand)}
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:.75rem}
+
+    /* Venue */
+    .venue{display:grid; grid-template-columns: 1.1fr 1fr; gap:1rem}
+    .map{border-radius:16px; border:1px solid var(--border); min-height:260px; background:linear-gradient(180deg, #111827, #0d1322); display:grid; place-items:center; color:var(--muted)}
+
+    /* Sponsors */
+    .sponsors{display:grid; grid-template-columns: repeat(6, 1fr); gap:1rem}
+    .sponsors .logo{height:54px; border-radius:12px; border:1px dashed var(--border); display:grid; place-items:center; color:var(--muted); background:rgba(255,255,255,.02)}
+
+    /* FAQ */
+    details{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding: .8rem 1rem}
+    summary{cursor:pointer; font-weight:700}
+    details p{color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); margin-top:3rem; padding:2rem 1rem; background:linear-gradient(0deg, rgba(255,255,255,.02), transparent)}
+    .foot{max-width:var(--maxw); margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem}
+    .copyright{color:var(--muted); font-size:.95rem; margin-top:1rem}
+
+    /* Utilities */
+    .note{color:var(--muted); font-size:.95rem}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-card{grid-template-columns:1fr}
+      .venue{grid-template-columns:1fr}
+      .sponsors{grid-template-columns: repeat(4, 1fr)}
+      .speakers{grid-template-columns: repeat(3, 1fr)}
+      .tracks{grid-template-columns: repeat(2, 1fr)}
+      .foot{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .nav{gap:.5rem}
+      .nav-links{display:none}
+      .form-row{grid-template-columns:1fr}
+      .speakers{grid-template-columns: repeat(2, 1fr)}
+      .tracks{grid-template-columns:1fr}
+      .sponsors{grid-template-columns: repeat(3, 1fr)}
+      .foot{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="nav-wrap" role="navigation" aria-label="Primary">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <h1>National Technical Symposium 2025</h1>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#register" class="btn">Register</a>
+      </div>
+      <a class="btn btn" href="#register">Register</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-card">
+      <div>
+        <span class="badge" aria-label="Dates and venue">Oct 10–11, 2025 • Hyderabad, India</span>
+        <h2>Where Students, Researchers & Industry Meet to Build the Future</h2>
+        <p>Hosted by the Department of Computer Science & Engineering, this national‑level symposium brings together innovators from across the country to share ideas, showcase projects, and spark collaborations.</p>
+        <div class="meta" aria-label="Quick facts">
+          <span class="chip">10+ Tracks</span>
+          <span class="chip">20+ Speakers</span>
+          <span class="chip">Hackathon & Expo</span>
+          <span class="chip">₹ Prizes</span>
+        </div>
+        <div class="cta">
+          <a href="#register" class="btn btn-primary">Register Now</a>
+          <a href="#about" class="btn btn-outline">Download Brochure</a>
+        </div>
+        <p class="note">Early‑bird registrations close on <strong>September 20, 2025</strong>.</p>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <h4>Department of CSE • Your University</h4>
+          <small>Replace this block with a hero image or campus photo.</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <div>
+        <h3 id="about-title">About the Symposium</h3>
+        <p class="lead">A two‑day convergence of cutting‑edge research, student innovation, and industry perspectives.</p>
+      </div>
+      <a class="btn btn-outline" href="#register">Become a Volunteer</a>
+    </div>
+    <div class="grid" style="grid-template-columns: 1.2fr 1fr; gap:1rem">
+      <article class="card">
+        <h4>Goals</h4>
+        <p>Facilitate knowledge exchange, foster academia‑industry collaborations, and provide a national platform for students to present their work through paper presentations, poster sessions, and prototype demos.</p>
+        <ul>
+          <li>Peer‑reviewed paper tracks and workshops</li>
+          <li>Innovation Expo and Startup Showcase</li>
+          <li>Hands‑on tutorials led by industry experts</li>
+        </ul>
+      </article>
+      <aside class="card">
+        <h4>Important Dates</h4>
+        <ul>
+          <li>Paper Submission: <strong>Aug 31, 2025</strong></li>
+          <li>Acceptance Notification: <strong>Sep 10, 2025</strong></li>
+          <li>Early‑bird Ends: <strong>Sep 20, 2025</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section id="tracks" aria-labelledby="tracks-title">
+    <div class="section-head">
+      <div>
+        <h3 id="tracks-title">Symposium Tracks</h3>
+        <p class="lead">Submit to one of the curated tracks below or join the open innovation expo.</p>
+      </div>
+    </div>
+    <div class="grid tracks">
+      <article class="card">
+        <span class="tag">AI & ML</span>
+        <h4>Artificial Intelligence & Machine Learning</h4>
+        <p>Deep learning, LLMs, computer vision, NLP, generative AI, MLOps.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Data</span>
+        <h4>Data Science & Analytics</h4>
+        <p>Data engineering, big data systems, visualization, graph analytics.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Cyber</span>
+        <h4>Cybersecurity</h4>
+        <p>Network security, privacy, cryptography, secure software systems.</p>
+      </article>
+      <article class="card">
+        <span class="tag">IOT</span>
+        <h4>IoT & Edge Computing</h4>
+        <p>Embedded systems, sensor networks, digital twins, smart cities.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Cloud</span>
+        <h4>Cloud & DevOps</h4>
+        <p>Microservices, containers, SRE, FinOps, reliability & scalability.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Web3</span>
+        <h4>Blockchain & FinTech</h4>
+        <p>Smart contracts, digital identity, DeFi, CBDCs, payments.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section id="speakers" aria-labelledby="speakers-title">
+    <div class="section-head">
+      <div>
+        <h3 id="speakers-title">Keynote Speakers</h3>
+        <p class="lead">More speakers announced weekly. Add your university/industry guests here.</p>
+      </div>
+    </div>
+    <div class="grid speakers">
+      <article class="card speaker">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <h4>Dr. Ananya Rao</h4>
+          <p>Head of AI Research, Acme Labs</p>
+        </div>
+      </article>
+      <article class="card speaker">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <h4>Mr. Rohan Mehta</h4>
+          <p>Principal Engineer, CloudNative Inc.</p>
+        </div>
+      </article>
+      <article class="card speaker">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <h4>Prof. Kavya Iyer</h4>
+          <p>Professor, Your University</p>
+        </div>
+      </article>
+      <article class="card speaker">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <h4>Dr. Arjun Nair</h4>
+          <p>Security Architect, Sentinel Corp.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" aria-labelledby="schedule-title">
+    <div class="section-head">
+      <div>
+        <h3 id="schedule-title">Program Schedule</h3>
+        <p class="lead">A crisp, two‑day plan. Edit as you finalize timings and rooms.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Day 1 — Oct 10, 2025</h4>
+      <table class="schedule" role="table" aria-label="Day 1 schedule">
+        <thead>
+          <tr><th style="width:22%">Time</th><th>Session</th><th style="width:26%">Venue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>09:00 – 10:00</td><td>Inauguration & Welcome Address</td><td>Main Auditorium</td></tr>
+          <tr><td>10:15 – 11:15</td><td>Keynote: AI for Social Good</td><td>Main Auditorium</td></tr>
+          <tr><td>11:30 – 13:00</td><td>Paper Presentations (AI, Data)</td><td>Halls A, B</td></tr>
+          <tr><td>14:00 – 17:00</td><td>Workshops (Cloud, Cyber)</td><td>Labs L1–L3</td></tr>
+          <tr><td>17:15 – 18:00</td><td>Poster Session & Networking</td><td>Expo Arena</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h4>Day 2 — Oct 11, 2025</h4>
+      <table class="schedule" role="table" aria-label="Day 2 schedule">
+        <thead>
+          <tr><th style="width:22%">Time</th><th>Session</th><th style="width:26%">Venue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>09:30 – 11:00</td><td>Hackathon Finals Demos</td><td>Expo Arena</td></tr>
+          <tr><td>11:15 – 12:15</td><td>Panel: Secure, Scalable AI</td><td>Main Auditorium</td></tr>
+          <tr><td>13:15 – 15:00</td><td>Paper Presentations (IoT, Web3)</td><td>Halls C, D</td></tr>
+          <tr><td>15:30 – 16:30</td><td>Valedictory & Awards</td><td>Main Auditorium</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="register" aria-labelledby="register-title">
+    <div class="section-head">
+      <div>
+        <h3 id="register-title">Register / Submit Paper</h3>
+        <p class="lead">Fill the form below. You can wire it to Google Forms or your backend later.</p>
+      </div>
+    </div>
+    <div class="card">
+      <form onsubmit="alert('Thanks for your interest! Replace this with your submission endpoint.'); return false;" aria-label="Registration form">
+        <div class="form-row">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required placeholder="e.g., T. Hrushikesh" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@email.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="inst">Institution</label>
+            <input id="inst" name="institution" placeholder="University / College" />
+          </div>
+          <div>
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option>Student</option>
+              <option>Researcher</option>
+              <option>Faculty</option>
+              <option>Industry</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="track">Preferred Track</label>
+            <select id="track" name="track">
+              <option>AI & ML</option>
+              <option>Data Science</option>
+              <option>Cybersecurity</option>
+              <option>IoT & Edge</option>
+              <option>Cloud & DevOps</option>
+              <option>Blockchain & FinTech</option>
+            </select>
+          </div>
+          <div>
+            <label for="type">Participation Type</label>
+            <select id="type" name="type">
+              <option>Attendee</option>
+              <option>Author (Paper)</option>
+              <option>Poster</option>
+              <option>Workshop</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="abstract">Abstract / Message (optional)</label>
+          <textarea id="abstract" name="abstract" rows="5" placeholder="Paste abstract or additional info…"></textarea>
+        </div>
+        <div class="cta">
+          <button class="btn btn-primary" type="submit">Submit</button>
+          <button class="btn btn-outline" type="reset">Reset</button>
+        </div>
+        <p class="note">By submitting, you agree to our <a href="#">code of conduct</a> and <a href="#">privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section id="venue" aria-labelledby="venue-title">
+    <div class="section-head">
+      <div>
+        <h3 id="venue-title">Venue & Travel</h3>
+        <p class="lead">Department of CSE, Your University, Hyderabad, Telangana, India.</p>
+      </div>
+    </div>
+    <div class="venue">
+      <div class="map">
+        <p>Embed a map iframe here (Google Maps / OpenStreetMap).<br/>Example: replace with your campus location.</p>
+      </div>
+      <div class="card">
+        <h4>How to Reach</h4>
+        <ul>
+          <li>Nearest Airport: <strong>RGIA (HYD)</strong></li>
+          <li>Nearest Railway Station: <strong>Secunderabad Jn</strong></li>
+          <li>City Metro: <strong>Blue Line</strong> — University Station</li>
+          <li>Parking available on campus with prior registration</li>
+        </ul>
+        <h4>Accommodation</h4>
+        <p>Limited on‑campus guest rooms available for out‑station speakers. Nearby budget & business hotels within 3–5 km.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors" aria-labelledby="sponsors-title">
+    <div class="section-head">
+      <div>
+        <h3 id="sponsors-title">Sponsors & Partners</h3>
+        <p class="lead">Showcase your brand to a national audience. Sponsor decks available on request.</p>
+      </div>
+      <a class="btn btn-outline" href="#register">Become a Sponsor</a>
+    </div>
+    <div class="sponsors">
+      <div class="logo">Logo</div>
+      <div class="logo">Logo</div>
+      <div class="logo">Logo</div>
+      <div class="logo">Logo</div>
+      <div class="logo">Logo</div>
+      <div class="logo">Logo</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <div>
+        <h3 id="faq-title">FAQ</h3>
+        <p class="lead">Quick answers. Edit or add more as needed.</p>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr; gap:1rem">
+      <details open>
+        <summary>Who can attend?</summary>
+        <p>Students, researchers, faculty, and professionals from any institution or company. Select your role during registration.</p>
+      </details>
+      <details>
+        <summary>How do I submit a paper?</summary>
+        <p>Use the form above and pick <em>Author (Paper)</em>. You will receive a confirmation email with the submission portal link.</p>
+      </details>
+      <details>
+        <summary>Are there registration fees?</summary>
+        <p>Nominal fees for attendees; discounts for students and early‑bird registrations. Waivers available for accepted authors.</p>
+      </details>
+      <details>
+        <summary>Will certificates be provided?</summary>
+        <p>Yes, e‑certificates for presenters, participants, volunteers, and winners will be emailed post‑event.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="foot">
+      <div>
+        <strong>Department of CSE — Your University</strong>
+        <p class="note">Add your department address, phone, and official email here. Replace placeholder content throughout the page.</p>
+        <div class="copyright">© 2025 Your University. All rights reserved.</div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#tracks">Tracks</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Code of Conduct</a></li>
+          <li><a href="#">Diversity & Inclusion</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
